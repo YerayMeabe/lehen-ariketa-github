@@ -1,0 +1,79 @@
+package ud7_arik1;
+
+/**
+ * @author Yeray Meabe Gantxegi
+ * @version 1.0
+ * @since 2026/12/10
+ */
+
+public class BankuKontuaA2 {
+	int kontuZenbakia;
+	String titularra;
+	double saldoa;
+	
+//	Constructor
+	
+//	Static constructor
+	/**
+	 * @param kontuZenbakia is the id of the account
+	 * @param titularra is the name 
+	 * @param saldoa is the quantity of said account
+	 */
+	public BankuKontuaA2() {
+		this.kontuZenbakia = 1234567891;
+		this.titularra = "Yeray";
+		this.saldoa = 1271241.40;
+		
+	}
+	
+	/**
+	 * @param kontuZenbakia is the id of the account
+	 * @param titularra is the name 
+	 * @param saldoa is the quantity of said account
+	 */
+	public BankuKontuaA2(int kontuZenbakia, String titularra, double saldoa) {
+		this.kontuZenbakia = kontuZenbakia;
+		this.titularra = titularra;
+		this.saldoa =saldoa;
+	}
+	
+	/**
+	 * @param kantitatea the quantity wanted insert on the account
+	 */
+	public void diruaSartu(double kantitatea) {
+		if (kantitatea > 0) {
+			this.saldoa += kantitatea;
+			System.out.println("+" + kantitatea + "€ sartu dira " + this.titularra + "-ren kontuan.");
+		} else {
+			System.out.println("Errorea: Sartu beharreko kopuruak 0 baino handiagoa izan behar du.");
+		}
+	}
+	
+	/**
+	 * @param kantitatea the quantity wanted to take out
+	 */
+	public void diruaAtera(double kantitatea) {
+		if (kantitatea > 0) {
+			this.saldoa -= kantitatea;
+			System.out.println("+" + kantitatea + "€ atera dira " + this.titularra + "-ren kontuan.");
+		} else {
+			System.out.println("Errorea: Sartu beharreko kopuruak 0 baino handiagoa izan behar du.");
+		}
+	}
+	
+	/**
+	 * @return saldoa returns the available money in the account
+	 */
+	public double kontsultatuSaldoa() {
+		return saldoa;
+	}
+	
+	public void print() {
+		System.out.println("Datuak:");
+		System.out.println("Izena:"+this.kontuZenbakia);
+		System.out.println("Adina:"+this.titularra);
+		System.out.println("Saldoa:"+this.saldoa);
+		
+	}
+
+}
